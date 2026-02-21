@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="description" content="난달 — 책으로 만드는 사고실험. 딜레마 시뮬레이터에서 당신의 원칙을 발견하세요.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>난달 — 여러 길이 통한 곳</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Pretendard font -->
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1><span class="brand-accent">난달</span></h1>
+      <div class="subtitle">여러 길이 통한 곳 · 책방난달의 사고실험</div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+      <button class="nav-btn active" data-page="home">🏠 시뮬레이터</button>
+      <button class="nav-btn" data-page="principles">🏆 원칙 도감</button>
+      <button class="nav-btn" data-page="profile">👤 프로필</button>
+    </nav>
+
+    <!-- Home Page -->
+    <main id="homePage">
+      <div class="section-title">📚 사고실험 시뮬레이터</div>
+      <div id="simList"></div>
+    </main>
+
+    <!-- Principles Page -->
+    <div id="principlesPage" style="display:none">
+      <div class="section-title">🏆 원칙 도감 · <span id="principlesCount">0 / 0</span></div>
+      <div class="principles-grid" id="principlesGrid"></div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" style="display:none">
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar" id="profileAvatar">🥉</div>
+        <div class="profile-name" id="profileName">—</div>
+        <div class="profile-tier" id="profileTier">—</div>
+        <div class="exp-bar-container">
+          <div class="exp-bar-label">
+            <span id="expLabel">0 / 100 EXP</span>
+            <span id="pointsLabel">누적 포인트: 0P</span>
+          </div>
+          <div class="exp-bar">
+            <div class="exp-bar-fill" id="expBarFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value" id="profileLevel">1</div>
+            <div class="stat-label">레벨</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="profilePrinciples">0</div>
+            <div class="stat-label">원칙</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="profileSims">0</div>
+            <div class="stat-label">완료</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-title">💡 포인트 사용 안내</div>
+      <div class="card" style="cursor:default">
+        <div class="card-desc">
+          📖 100 EXP마다 1 포인트가 적립됩니다.<br>
+          💰 포인트로 책 구매 할인, 독서모임 참여비 할인을 받을 수 있습니다.<br>
+          📩 포인트 사용은 책방난달 카카오톡 또는 이메일로 요청해주세요.<br><br>
+          <small style="color:var(--text-dim)">* 포인트 적립 및 사용은 책방난달 운영팀이 확인 후 처리합니다.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulator Page -->
+    <div id="simulatorPage" style="display:none">
+      <div class="sim-header" style="position:relative">
+        <button class="back-btn" onclick="App.backFromSim()">← 뒤로</button>
+      </div>
+      <div id="simContent"></div>
+    </div>
+
+    <!-- Name Input Overlay -->
+    <div class="name-input-overlay" id="nameOverlay" style="display:none">
+      <div class="name-input-box">
+        <h2>📚 난달에 오신 것을 환영합니다</h2>
+        <p>책으로 만드는 사고실험 — 당신의 이름을 알려주세요.</p>
+        <input type="text" id="nameInput" placeholder="이름 또는 닉네임"
+               maxlength="20"
+               onkeydown="if(event.key==='Enter') App.submitName()">
+        <button class="continue-btn" onclick="App.submitName()">시작하기</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      난달 · 책방난달의 사고실험<br>
+      <small>여러 길이 통한 곳</small>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

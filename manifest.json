@@ -1,0 +1,22 @@
+{
+  "name": "난달 — 여러 길이 통한 곳",
+  "short_name": "난달",
+  "description": "책으로 만드는 사고실험 시뮬레이터",
+  "start_url": "/nandal-mindlab/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
